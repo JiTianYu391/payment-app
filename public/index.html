@@ -45,7 +45,9 @@
 </header>
 
 <!-- ============ 登录 / 注册 ============ -->
-<section id="authView" class="auth">
+<!-- 启动时先检查会话（/api/me），检查完之前登录页和应用都不显示，避免已登录用户看到登录页闪现 -->
+<div id="bootView" class="boot" role="status" aria-live="polite"><span class="boot-spinner" aria-hidden="true"></span><span class="sr-only">正在加载…</span></div>
+<section id="authView" class="auth" hidden>
   <div class="auth-brand"><picture><source srcset="/brand/spacepay-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="/brand/spacepay-mark-light.svg" alt="" width="40" height="40"></picture></div>
   <h1 id="authTitle">欢迎回来</h1>
   <p class="lead" id="authLead">登录 SpacePay，管理你的钱包与投资</p>
