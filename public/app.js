@@ -318,11 +318,13 @@ function showTab(t) {
 }
 function logoutLocal(text) {
   token = ''; me = null;
+  $('bootView').hidden = true;
   $('appShell').hidden = true; $('tabbar').hidden = true; $('authView').hidden = false; $('topMeta').hidden = true;
   $('notifDot').hidden = true;
   if (text) msg('authMsg', text, true);
 }
 function enterApp() {
+  $('bootView').hidden = true;
   $('authView').hidden = true; $('appShell').hidden = false; $('tabbar').hidden = false; $('topMeta').hidden = false;
   const initial = (me.nickname || me.email).trim().slice(0, 1).toUpperCase();
   $('avatar').textContent = initial; $('profileAvatar').textContent = initial;
@@ -1534,9 +1536,11 @@ window.addEventListener('hashchange', () => {
 (async () => {
   updateNet();
   // 会话可能保存在 httpOnly cookie 中（localStorage 不再存令牌），因此总是尝试恢复一次
+  // 登录页在 HTML 里默认隐藏，检查完会话才决定显示登录页还是应用，避免已登录时登录页闪现
   const j = await api('/api/me');
   if (j.ok) { me = j.user; enterApp(); }
   else {
+    $('bootView').hidden = true;
     $('authView').hidden = false;
     if (j.status === 0) msg('authMsg', j.error, true);
     else if (j.code === 'ACCOUNT_CLOSED') msg('authMsg', '该账户已注销', true);
